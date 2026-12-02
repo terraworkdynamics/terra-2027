@@ -2,6 +2,10 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import type { SeoPage } from '@/lib/catalog';
 import { siteName, siteUrl } from '@/lib/seo';
+import ButtonContent from '@/components/ui/ButtonContent';
+import MaskText from '@/components/motion/MaskText';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
+import { Plus } from 'lucide-react';
 
 type SeoDetailPageProps = {
   page: SeoPage;
@@ -55,13 +59,13 @@ export default function SeoDetailPage({ page, collection }: SeoDetailPageProps) 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1.12fr_.88fr] lg:items-end">
             <div>
               <p className="kicker">{page.eyebrow}</p>
-              <h1 className="display-title text-balance mt-6">{page.title}</h1>
+              <MaskText as="h1" className="display-title text-balance mt-6" text={page.title} />
             </div>
             <div>
               <p className="text-lg leading-8 text-[var(--muted)]">{page.description}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn-primary-brand">Discuss your project</Link>
-                <Link href="/case-studies" className="btn-secondary-brand">See our work</Link>
+                <Link href="/contact" className="btn-primary-brand"><ButtonContent icon="up-right">Discuss your project</ButtonContent></Link>
+                <Link href="/case-studies" className="btn-secondary-brand"><ButtonContent>See our work</ButtonContent></Link>
               </div>
             </div>
           </div>
@@ -81,15 +85,15 @@ export default function SeoDetailPage({ page, collection }: SeoDetailPageProps) 
             <p className="kicker">What we build</p>
             <h2 className="section-title mt-5">Capabilities assembled around the outcome.</h2>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2">
             {page.capabilities.map((item, index) => (
-              <article key={item.title} className="light-card rounded-2xl p-6 sm:p-8">
+              <RevealItem key={item.title} className="h-full"><article className="light-card card-lift h-full rounded-2xl p-6 sm:p-8">
                 <p className="font-mono text-xs text-[var(--signal-dark)]">0{index + 1}</p>
                 <h3 className="mt-8 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">{item.title}</h3>
                 <p className="mt-3 leading-7 text-[var(--muted)]">{item.description}</p>
-              </article>
+              </article></RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
@@ -136,7 +140,7 @@ export default function SeoDetailPage({ page, collection }: SeoDetailPageProps) 
               <details key={item.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[var(--ink)]">
                   {item.q}
-                  <span className="text-[var(--signal)] transition group-open:rotate-45">+</span>
+                  <span className="icon-chip !h-8 !w-8 transition-transform duration-500 ease-[var(--ease-expo)] group-open:rotate-45"><Plus size={14} strokeWidth={1.75} aria-hidden /></span>
                 </summary>
                 <p className="max-w-2xl pt-4 leading-7 text-[var(--muted)]">{item.a}</p>
               </details>
@@ -154,7 +158,7 @@ export default function SeoDetailPage({ page, collection }: SeoDetailPageProps) 
           <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--graphite-muted)]">
             We will turn your context into a focused first milestone, a written scope, and a practical delivery plan.
           </p>
-          <Link href="/contact" className="btn-primary-brand mt-8">Start a conversation</Link>
+          <Link href="/contact" className="btn-primary-brand mt-8"><ButtonContent icon="up-right">Start a conversation</ButtonContent></Link>
         </div>
       </section>
     </>

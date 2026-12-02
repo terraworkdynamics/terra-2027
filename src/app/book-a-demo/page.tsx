@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DemoRequest from '@/components/DemoRequest';
+import MaskText from '@/components/motion/MaskText';
 
 export const metadata: Metadata = {
   title: 'Book an AI Product Demo',
@@ -14,7 +15,7 @@ export default function BookDemoPage() {
       <div className="site-shell grid gap-12 lg:grid-cols-[.78fr_1.22fr]">
         <div>
           <p className="kicker">Product access</p>
-          <h1 className="section-title text-balance mt-6">Request a private product walkthrough.</h1>
+          <MaskText as="h1" className="section-title text-balance mt-6" text="Request a private product walkthrough." />
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
             Our four AI products are in production and remain in limited-access stealth. Tell us which
             workflow you want to evaluate and we will confirm whether there is a fit.

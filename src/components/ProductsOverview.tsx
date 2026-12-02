@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import { products } from '@/lib/products';
+import ButtonContent from '@/components/ui/ButtonContent';
+import MaskText from '@/components/motion/MaskText';
+import ArrowChip from '@/components/ui/ArrowChip';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
 
 export default function ProductsOverview() {
   return (
@@ -9,25 +13,25 @@ export default function ProductsOverview() {
         <div className="site-shell grid gap-10 lg:grid-cols-[1.08fr_.92fr] lg:items-end">
           <div>
             <p className="kicker">TerraDigitalize products</p>
-            <h1 className="display-title text-balance mt-6">Focused AI products for work that deserves better tools.</h1>
+            <MaskText as="h1" className="display-title text-balance mt-6" text="Focused AI products for work that deserves better tools." />
           </div>
           <div>
             <p className="text-lg leading-8 text-[var(--muted)]">
               Four production systems across agriculture, hiring, healthcare, and media.
               Each remains in limited-access stealth while we validate real operating workflows.
             </p>
-            <Link href="/book-a-demo" className="btn-primary-brand mt-7">Request product access</Link>
+            <Link href="/book-a-demo" className="btn-primary-brand mt-7"><ButtonContent icon="up-right">Request product access</ButtonContent></Link>
           </div>
         </div>
       </section>
 
       <section className="section-pad border-t border-[var(--line)] bg-white">
-        <div className="site-shell grid gap-5 md:grid-cols-2">
+        <RevealGroup className="site-shell grid gap-5 md:grid-cols-2">
           {products.map((product, index) => (
-            <Link
+            <RevealItem key={product.slug} className="h-full"><Link
               href={`/products/${product.slug}`}
               key={product.slug}
-              className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--background)] transition hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_28px_70px_rgba(17,18,20,.1)]"
+              className="card-lift group block h-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--background)]"
             >
               <div className="tech-surface m-3 rounded-xl p-5">
                 <div className="flex items-center justify-between">
@@ -39,7 +43,7 @@ export default function ProductsOverview() {
                     <div key={item} className="rounded-lg border border-white/10 bg-white/[.035] p-3">
                       <p className="font-mono text-[0.58rem] text-[var(--graphite-muted)]">SIGNAL 0{itemIndex + 1}</p>
                       <div className="mt-4 h-1.5 rounded-full bg-white/10">
-                        <div className="h-full rounded-full bg-[var(--ice)]" style={{ width: `${54 + itemIndex * 17}%` }} />
+                        <div className="h-full origin-left rounded-full bg-[var(--ice)] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-x-110" style={{ width: `${54 + itemIndex * 17}%` }} />
                       </div>
                     </div>
                   ))}
@@ -51,14 +55,14 @@ export default function ProductsOverview() {
                     <p className="font-mono text-xs text-[var(--signal-dark)]">0{index + 1}</p>
                     <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-[var(--ink)]">{product.name}</h2>
                   </div>
-                  <span className="text-xl text-[var(--signal)] transition-transform group-hover:translate-x-1">→</span>
+                  <span className="icon-chip !h-9 !w-9"><ArrowChip direction="right" size={15} /></span>
                 </div>
                 <p className="mt-3 font-semibold text-[var(--ink-soft)]">{product.tagline}</p>
                 <p className="mt-4 line-clamp-3 text-sm leading-7 text-[var(--muted)]">{product.description}</p>
               </div>
-            </Link>
+            </Link></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
     </>
   );

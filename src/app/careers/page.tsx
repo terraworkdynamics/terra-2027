@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import JobApplicationForm from '@/components/JobApplicationForm';
+import MaskText from '@/components/motion/MaskText';
 
 export const metadata: Metadata = {
   title: 'Careers',
@@ -15,7 +16,7 @@ export default function CareersPage() {
       <div className="site-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
         <div>
           <p className="kicker">Careers</p>
-          <h1 className="section-title text-balance mt-6">Build systems people can depend on.</h1>
+          <MaskText as="h1" className="section-title text-balance mt-6" text="Build systems people can depend on." />
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
             We look for people who care about craft, clarity, evidence, and the operational life of software after launch.
             Share your background and a resume link—we read every application.

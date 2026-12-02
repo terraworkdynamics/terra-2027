@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import MaskText from '@/components/motion/MaskText';
 
 export const metadata: Metadata = {
   title: 'Website Terms',
@@ -11,7 +12,7 @@ export default function TermsPage() {
     <article className="inner-page pb-24 pt-32 sm:pt-40">
       <div className="site-shell max-w-3xl">
         <p className="kicker">Legal</p>
-        <h1 className="section-title mt-6">Website terms</h1>
+        <MaskText as="h1" className="section-title mt-6" text="Website terms" />
         <p className="mt-4 text-sm text-[var(--muted)]">Last updated: 4 November 2026</p>
         <div className="mt-10 space-y-8 text-[var(--ink-soft)]">
           <Section title="Website information">

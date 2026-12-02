@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import ButtonContent from '@/components/ui/ButtonContent';
+import MaskText from '@/components/motion/MaskText';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
+import Counter from '@/components/motion/Counter';
 
 export default function AboutContent() {
   return (
@@ -7,7 +11,7 @@ export default function AboutContent() {
         <div className="site-shell grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
             <p className="kicker">About TerraDigitalize Dynamics</p>
-            <h1 className="display-title text-balance mt-6">We build for clients—and test ourselves by building products.</h1>
+            <MaskText as="h1" className="display-title text-balance mt-6" text="We build for clients—and test ourselves by building products." />
           </div>
           <p className="text-lg leading-8 text-[var(--muted)]">
             We are a Bengaluru engineering studio working across AI systems, custom software, websites,
@@ -20,7 +24,7 @@ export default function AboutContent() {
         <div className="site-shell grid grid-cols-2 divide-x divide-y divide-[var(--line)] sm:grid-cols-4 sm:divide-y-0">
           {[['40+', 'clients served'], ['100+', 'websites shipped'], ['4', 'AI products'], ['Bengaluru', 'home base']].map(([value, label]) => (
             <div key={label} className="p-6">
-              <p className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink)]">{value}</p>
+              <p className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink)]"><Counter value={value} /></p>
               <p className="mt-1 text-xs text-[var(--muted)]">{label}</p>
             </div>
           ))}
@@ -53,20 +57,20 @@ export default function AboutContent() {
       <section className="section-pad bg-[var(--graphite)] text-white">
         <div className="site-shell">
           <p className="kicker !text-[var(--ice)] before:!bg-[var(--ice)]">Principles</p>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
+          <RevealGroup className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
             {[
               ['Scope before speed', 'Clear outcomes, boundaries, owners, and acceptance criteria before expensive implementation.'],
               ['Evidence before confidence', 'Working demos, evaluations, logs, and measurable behavior—not presentation-layer certainty.'],
               ['Humans stay accountable', 'Sensitive AI workflows include appropriate review, permission, and escalation paths.'],
               ['Handover is part of delivery', 'Source code, documentation, credentials, and operating knowledge are not optional extras.'],
             ].map(([title, body], index) => (
-              <div key={title} className="bg-[var(--graphite)] p-7">
+              <RevealItem key={title} className="bg-[var(--graphite)] p-7">
                 <span className="font-mono text-xs text-[var(--ice)]">0{index + 1}</span>
                 <h3 className="mt-8 text-xl font-semibold text-white">{title}</h3>
                 <p className="mt-3 leading-7 text-[var(--graphite-muted)]">{body}</p>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
@@ -75,7 +79,7 @@ export default function AboutContent() {
           <p className="kicker">Work with us</p>
           <h2 className="section-title text-balance mx-auto mt-5 max-w-3xl">Bring us the workflow that should work better.</h2>
           <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">We will help define a practical first milestone and tell you directly where the real risk sits.</p>
-          <Link href="/contact" className="btn-primary-brand mt-8">Start a conversation</Link>
+          <Link href="/contact" className="btn-primary-brand mt-8"><ButtonContent icon="up-right">Start a conversation</ButtonContent></Link>
         </div>
       </section>
     </>

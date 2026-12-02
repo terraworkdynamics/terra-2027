@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { getProduct, products } from '@/lib/products';
 import { siteName, siteUrl } from '@/lib/seo';
+import ButtonContent from '@/components/ui/ButtonContent';
+import MaskText from '@/components/motion/MaskText';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -96,10 +98,10 @@ export default async function ProductDetailPage({ params }: Props) {
                 <span className="rounded-full border border-[var(--line)] px-3 py-1 font-mono text-[0.62rem] uppercase tracking-wider text-[var(--muted)]">In production</span>
               </div>
               <p className="kicker mt-8">{product.category}</p>
-              <h1 className="display-title mt-6">{product.name}</h1>
+              <MaskText as="h1" className="display-title mt-6" text={product.name} />
               <p className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)]">{product.tagline}</p>
               <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--muted)]">{product.description}</p>
-              <Link href={`/book-a-demo?product=${product.slug}`} className="btn-primary-brand mt-8">Request a private demo</Link>
+              <Link href={`/book-a-demo?product=${product.slug}`} className="btn-primary-brand mt-8"><ButtonContent icon="up-right">Request a private demo</ButtonContent></Link>
             </div>
 
             <div className="tech-surface rounded-[1.5rem] p-6">
@@ -165,7 +167,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <p className="kicker">Private preview</p>
           <h2 className="section-title text-balance mx-auto mt-5 max-w-3xl">See how {product.name} maps to your workflow.</h2>
           <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">We share product walkthroughs selectively while the suite remains in stealth go-to-market.</p>
-          <Link href={`/book-a-demo?product=${product.slug}`} className="btn-primary-brand mt-8">Request access</Link>
+          <Link href={`/book-a-demo?product=${product.slug}`} className="btn-primary-brand mt-8"><ButtonContent icon="up-right">Request access</ButtonContent></Link>
         </div>
       </section>
     </>

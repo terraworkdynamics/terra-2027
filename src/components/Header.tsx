@@ -4,26 +4,42 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import ArrowChip from '@/components/ui/ArrowChip';
+import ButtonContent from '@/components/ui/ButtonContent';
+import { getLenis } from '@/lib/motion';
 
 const NAV_BRAND_NAME = 'TerraDigitalize Dynamics';
 
 const navLinks = [
+  { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/products', label: 'Products' },
-  { href: '/industries', label: 'Industries' },
-  { href: '/case-studies', label: 'Work' },
-  { href: '/about', label: 'Company' },
-  { href: '/blog', label: 'Insights' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/case-studies', label: 'Case Studies' },
+  { href: '/about', label: 'About' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const pathname = usePathname() ?? '';
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const updateHeader = () => setIsScrolled(window.scrollY > 8);
+    let lastY = window.scrollY;
+    const updateHeader = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 8);
+      // Slide away while reading down, return as soon as the visitor scrolls up.
+      if (Math.abs(y - lastY) > 6) {
+        setIsHidden(y > lastY && y > 160);
+        lastY = y;
+      }
+    };
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
@@ -38,16 +54,20 @@ export default function Header() {
       }
     };
     document.body.style.overflow = 'hidden';
+    getLenis()?.stop();
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      getLenis()?.start();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background,box-shadow,border-color] duration-300 ${
+      className={`nav-intro fixed left-0 right-0 top-0 z-50 border-b transition-[background,box-shadow,border-color,translate] duration-500 ease-[var(--ease-expo)] ${
+        isHidden && !mobileOpen ? '-translate-y-full' : 'translate-y-0'
+      } ${
         isScrolled || mobileOpen
           ? 'border-[var(--line)] bg-[rgba(245,244,239,0.92)] shadow-[0_8px_30px_rgba(17,18,20,0.06)] backdrop-blur-xl'
           : 'border-transparent bg-transparent'
@@ -56,12 +76,12 @@ export default function Header() {
       <div className="site-shell flex h-[4.75rem] items-center justify-between gap-5">
         <Link href="/" className="group/brand flex min-w-0 items-center gap-2.5">
           <Image
-            src="/logo.png"
+            src="/logo-mark.png"
             alt={NAV_BRAND_NAME}
-            width={360}
-            height={98}
+            width={128}
+            height={128}
             sizes="40px"
-            className="h-8 w-8 shrink-0 object-contain"
+            className="h-10 w-10 shrink-0 object-contain"
             priority
           />
           <span className="truncate text-sm font-bold tracking-[-0.025em] text-[var(--ink)] sm:text-[0.95rem]">
@@ -76,67 +96,65 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-2 text-[0.82rem] font-semibold transition-colors ${
+                className={`group/nav relative py-2 text-[0.82rem] font-semibold transition-colors ${
                   active ? 'text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 {link.label}
-                {active ? <span className="absolute inset-x-0 -bottom-0.5 h-px bg-[var(--signal)]" /> : null}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-[var(--signal)] transition-transform duration-500 ease-[var(--ease-expo)] ${
+                    active ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'
+                  }`}
+                />
               </Link>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/book-a-demo" className="text-[0.82rem] font-semibold text-[var(--ink)] hover:text-[var(--signal)]">
-            Product demo
-          </Link>
-          <Link href="/contact" className="btn-primary-brand">
-            Start a project <span aria-hidden>↗</span>
+          <Link href="/contact" className="btn-primary-brand !min-h-[2.75rem]">
+            <ButtonContent icon="up-right">Start a project</ButtonContent>
           </Link>
         </div>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-white text-[var(--ink)] lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--ink)] lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
         >
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            {mobileOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          {mobileOpen ? <X size={19} strokeWidth={1.75} aria-hidden /> : <Menu size={19} strokeWidth={1.75} aria-hidden />}
         </button>
       </div>
 
       {mobileOpen && (
         <div
           id="mobile-navigation"
+          data-lenis-prevent
           className="h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-[var(--line)] bg-[var(--background)] lg:hidden"
         >
           <nav className="site-shell flex flex-col py-5" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
+            {navLinks.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="border-b border-[var(--line)] py-4 text-lg font-semibold text-[var(--ink)]"
+                className="group flex items-center justify-between border-b border-[var(--line)] py-4 text-lg font-semibold text-[var(--ink)] motion-safe:animate-[nav-intro_.7s_var(--ease-expo)_both]"
+                style={{ animationDelay: `${index * 0.05}s` }}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
+                <span className="icon-chip !h-9 !w-9" aria-hidden>
+                  <ArrowChip direction="right" size={15} />
+                </span>
               </Link>
             ))}
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <Link href="/book-a-demo" className="btn-secondary-brand" onClick={() => setMobileOpen(false)}>
-                Book product demo
-              </Link>
+            <div className="mt-6 grid gap-3">
               <Link href="/contact" className="btn-primary-brand" onClick={() => setMobileOpen(false)}>
-                Start a project
+                <ButtonContent icon="up-right">Start a project</ButtonContent>
               </Link>
             </div>
           </nav>

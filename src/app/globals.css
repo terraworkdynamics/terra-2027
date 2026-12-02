@@ -18,6 +18,11 @@
   --graphite-raised: #191c20;
   --graphite-muted: #9ca2ac;
 
+  /* Motion tokens (matched to the reference). */
+  --ease-out: cubic-bezier(0.25, 0.1, 0.35, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.1, 1);
+  --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
+
   /* Compatibility aliases while secondary pages are migrated. */
   --foreground: var(--ink);
   --body-text: var(--ink-soft);
@@ -50,8 +55,30 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+}
+
+/* Native smooth scroll only when Lenis is not running. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+/* Lenis base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {
@@ -109,10 +136,20 @@ button {
 
 .display-title {
   color: var(--ink);
-  font-size: clamp(2.65rem, 6.5vw, 5.8rem);
-  font-weight: 650;
-  letter-spacing: -0.065em;
+  font-size: clamp(2.65rem, 6.2vw, 5.4rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
   line-height: 0.98;
+}
+
+/* Bold accent line/phrase inside light display headlines. */
+.display-title strong {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
 }
 
 .section-title {
@@ -129,29 +166,53 @@ button {
 
 .btn-primary-brand,
 .btn-secondary-brand {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 2.9rem;
-  border-radius: 0.75rem;
-  padding-inline: 1.15rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+  gap: 1rem;
+  min-height: 3.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  padding-inline: 1.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition:
+    transform 160ms var(--ease-expo),
+    box-shadow 250ms var(--ease-expo),
+    color 250ms var(--ease-expo),
+    border-color 250ms var(--ease-expo);
+}
+
+/* Room for the round arrow chip on the right. */
+.btn-primary-brand:has(.btn-icon),
+.btn-secondary-brand:has(.btn-icon) {
+  padding-right: 0.4rem;
+}
+
+/* Fill that wipes up from the bottom on hover. */
+.btn-primary-brand::before,
+.btn-secondary-brand::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  clip-path: inset(100% 0 0 0);
+  content: "";
+  transition: clip-path 250ms var(--ease-expo);
 }
 
 .btn-primary-brand {
   border: 1px solid var(--signal);
   background: var(--signal);
   color: white !important;
-  box-shadow: 0 12px 32px rgba(220, 61, 50, 0.2);
+  box-shadow: 0 14px 30px -14px rgba(220, 61, 50, 0.75);
 }
 
-.btn-primary-brand:hover {
-  background: var(--signal-dark);
-  border-color: var(--signal-dark);
-  transform: translateY(-2px);
+.btn-primary-brand::before {
+  background: var(--graphite);
 }
 
 .btn-secondary-brand {
@@ -160,10 +221,289 @@ button {
   color: var(--ink) !important;
 }
 
-.btn-secondary-brand:hover {
-  border-color: var(--ink);
+.btn-secondary-brand::before {
+  background: var(--ink);
+}
+
+.btn-primary-brand:active,
+.btn-secondary-brand:active {
+  transform: scale(0.97);
+}
+
+.btn-primary-brand:focus-visible::before,
+.btn-secondary-brand:focus-visible::before {
+  clip-path: inset(0);
+}
+
+.btn-secondary-brand:focus-visible {
+  color: white !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary-brand:hover {
+    border-color: var(--graphite);
+    box-shadow: 0 20px 40px -16px rgba(17, 19, 22, 0.6);
+  }
+
+  .btn-secondary-brand:hover {
+    border-color: var(--ink);
+    color: white !important;
+  }
+
+  .btn-primary-brand:hover::before,
+  .btn-secondary-brand:hover::before {
+    clip-path: inset(0);
+  }
+}
+
+/* Secondary button on graphite surfaces. */
+.btn-secondary-brand.btn-on-dark {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: white !important;
+}
+
+.btn-secondary-brand.btn-on-dark::before {
   background: white;
-  transform: translateY(-2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary-brand.btn-on-dark:hover {
+    border-color: white;
+    color: var(--ink) !important;
+  }
+}
+
+/* Rolling label: a copy of the text (via text-shadow) rolls in from below. */
+.btn-label {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.btn-label > span {
+  display: block;
+  text-shadow: 0 1.25em currentColor;
+  transition: transform 250ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn-primary-brand, .btn-secondary-brand, .group):hover .btn-label > span {
+    transform: translateY(-1.25em);
+  }
+}
+
+/* Round chip holding the arrow inside buttons. */
+.btn-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary-brand .btn-icon {
+  background: rgba(17, 18, 20, 0.06);
+  transition: background 250ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary-brand:hover .btn-icon {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* Icon swap: arrow exits, an identical arrow enters (Lucide icons). */
+.icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  --exit-x: 150%;
+  --exit-y: 0%;
+}
+
+.icon-swap[data-dir="up-right"] {
+  --exit-x: 150%;
+  --exit-y: -150%;
+}
+
+.icon-swap[data-dir="down"] {
+  --exit-x: 0%;
+  --exit-y: 150%;
+}
+
+.icon-swap > svg {
+  grid-area: 1 / 1;
+  transition: transform 350ms var(--ease-expo);
+}
+
+.icon-swap > svg:last-child {
+  transform: translate(calc(var(--exit-x) * -1), calc(var(--exit-y) * -1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.group, a, button):hover > .icon-swap > svg:first-child,
+  :is(.group, a, button):hover .icon-swap > svg:first-child {
+    transform: translate(var(--exit-x), var(--exit-y));
+  }
+
+  :is(.group, a, button):hover > .icon-swap > svg:last-child,
+  :is(.group, a, button):hover .icon-swap > svg:last-child {
+    transform: none;
+  }
+}
+
+/* Text link with underline that redraws on hover (reference secondary CTA). */
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.35rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.text-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0.35;
+  transform-origin: right;
+  transition: transform 450ms var(--ease-expo), opacity 250ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover::after {
+    animation: link-redraw 650ms var(--ease-expo);
+    opacity: 1;
+  }
+}
+
+@keyframes link-redraw {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  46% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Masked line / word reveals. Bottom padding keeps descenders visible. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.mask-line-inner {
+  display: block;
+  transform-origin: 0% 100%;
+}
+
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.mask-word-inner {
+  display: inline-block;
+  transform-origin: 0% 100%;
+}
+
+/* Card hover: lift, stronger border, deeper shadow. */
+.card-lift {
+  transition:
+    transform 500ms var(--ease-expo),
+    border-color 300ms var(--ease-out),
+    box-shadow 500ms var(--ease-expo),
+    background-color 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 30px 70px -24px rgba(17, 18, 20, 0.22);
+    transform: translateY(-6px);
+  }
+}
+
+/* Round line-icon chip (Lucide, 1.75 stroke). */
+.icon-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--signal-dark);
+  transition: background 300ms var(--ease-expo), color 300ms var(--ease-expo), border-color 300ms;
+}
+
+.icon-chip-dark {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ice);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .icon-chip:not(.icon-chip-dark) {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: white;
+  }
+}
+
+/* Hero pin: only on large, tall screens with motion allowed (matches PIN_QUERY). */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .hero-pin {
+    height: 200svh;
+  }
+
+  .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .process-pin {
+    height: 340svh;
+  }
+
+  .process-stage {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+  }
+
+  .process-static {
+    display: none;
+  }
 }
 
 .tech-surface {
@@ -276,6 +616,76 @@ button {
   }
 }
 
+@keyframes nav-intro {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ill-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ill-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.nav-intro {
+  animation: nav-intro 0.9s var(--ease-expo) both;
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 1.8s var(--ease-in-out) infinite;
+}
+
+.ill-spin {
+  animation: ill-spin 40s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ill-spin-rev {
+  animation: ill-spin 60s linear infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ill-bob {
+  animation: ill-bob 5s ease-in-out infinite;
+}
+
+.ill-dash {
+  animation: ill-dash 2.4s linear infinite;
+}
+
 @keyframes trace {
   to {
     stroke-dashoffset: 0;
@@ -301,6 +711,21 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .nav-intro,
+  .scroll-cue-line,
+  .ill-spin,
+  .ill-spin-rev,
+  .ill-bob,
+  .ill-dash {
+    animation: none !important;
+  }
+
+  .btn-label > span,
+  .icon-swap > svg,
+  .card-lift {
+    transform: none !important;
   }
 
   *,

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import MaskText from '@/components/motion/MaskText';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -15,7 +16,7 @@ export default function ContactPage() {
       <div className="site-shell grid gap-12 lg:grid-cols-[.78fr_1.22fr]">
         <div>
           <p className="kicker">Start a project</p>
-          <h1 className="section-title text-balance mt-6">Tell us what needs to work better.</h1>
+          <MaskText as="h1" className="section-title text-balance mt-6" text="Tell us what needs to work better." />
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
             Share the current workflow, who uses it, and what a better outcome looks like.
             We will reply with a focused next step—not a generic sales sequence.

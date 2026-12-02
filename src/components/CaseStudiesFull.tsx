@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import ButtonContent from '@/components/ui/ButtonContent';
+import MaskText from '@/components/motion/MaskText';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
 
 const caseStudies = [
   {
@@ -41,7 +44,7 @@ export default function CaseStudiesFull() {
       <section className="pb-20 pt-32 sm:pb-28 sm:pt-40">
         <div className="site-shell max-w-4xl">
           <p className="kicker">Selected work</p>
-          <h1 className="display-title text-balance mt-6">The problem, the system, and what changed.</h1>
+          <MaskText as="h1" className="display-title text-balance mt-6" text="The problem, the system, and what changed." />
           <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--muted)]">
             These anonymized summaries describe the shape of delivered work. We do not publish client names,
             screenshots, testimonials, or numeric outcomes without permission and verification.
@@ -50,9 +53,9 @@ export default function CaseStudiesFull() {
       </section>
 
       <section className="section-pad border-t border-[var(--line)] bg-white">
-        <div className="site-shell space-y-5">
+        <RevealGroup className="site-shell space-y-5" stagger={0.1}>
           {caseStudies.map((study, index) => (
-            <article key={study.title} className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--background)]">
+            <RevealItem key={study.title}><article className="card-lift overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--background)]">
               <div className="grid lg:grid-cols-[.58fr_1.42fr]">
                 <div className="bg-[var(--graphite)] p-7 text-white sm:p-9">
                   <p className="font-mono text-[0.62rem] uppercase tracking-[0.15em] text-[var(--ice)]">{study.label}</p>
@@ -77,9 +80,9 @@ export default function CaseStudiesFull() {
                   ))}
                 </div>
               </div>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       <section className="section-pad text-center">
@@ -87,7 +90,7 @@ export default function CaseStudiesFull() {
           <p className="kicker">Your workflow</p>
           <h2 className="section-title text-balance mx-auto mt-5 max-w-3xl">What should the next case study be about?</h2>
           <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--muted)]">Tell us where manual work, fragmented tools, or weak visibility is limiting the business.</p>
-          <Link href="/contact" className="btn-primary-brand mt-8">Discuss a project</Link>
+          <Link href="/contact" className="btn-primary-brand mt-8"><ButtonContent icon="up-right">Discuss a project</ButtonContent></Link>
         </div>
       </section>
     </>

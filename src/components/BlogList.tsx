@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { blogPosts, formatPostDate, getReadTime } from '@/lib/blog-posts';
+import ArrowChip from '@/components/ui/ArrowChip';
 
 export default function BlogList() {
   const [featured, ...rest] = blogPosts;
@@ -47,7 +48,7 @@ export default function BlogList() {
             transition={{ delay: i * 0.05 }}
             className="relative z-10"
           >
-            <Link href={`/blog/${post.slug}/`} className="block h-full">
+            <Link href={`/blog/${post.slug}/`} className="group block h-full">
               <motion.article
                 whileHover={{ y: -4 }}
                 className="cinematic-card flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white"
@@ -62,7 +63,7 @@ export default function BlogList() {
                   <p className="mt-5 text-xs font-medium text-[var(--terra-text-soft)]">
                     {formatPostDate(post.date)} · {getReadTime(post)} min read
                   </p>
-                  <p className="mt-4 text-sm font-semibold text-[var(--terra-taupe)]">Read article →</p>
+                  <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[var(--terra-taupe)]">Read article <ArrowChip direction="right" size={14} /></p>
                 </div>
               </motion.article>
             </Link>

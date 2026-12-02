@@ -1,6 +1,12 @@
 import Link from 'next/link';
-import Reveal from '@/components/motion/Reveal';
-import SystemCanvas from '@/components/visuals/SystemCanvas';
+import Reveal, { RevealGroup, RevealItem } from '@/components/motion/Reveal';
+import MaskText from '@/components/motion/MaskText';
+import ArrowChip from '@/components/ui/ArrowChip';
+import ButtonContent from '@/components/ui/ButtonContent';
+import HeroSection from '@/components/home/HeroSection';
+import WordSwap from '@/components/home/WordSwap';
+import ProcessSteps from '@/components/home/ProcessSteps';
+import SectionDots from '@/components/home/SectionDots';
 import { products } from '@/lib/products';
 import { blogPosts } from '@/lib/blog-posts';
 
@@ -43,80 +49,52 @@ const process = [
   ['05', 'Improve', 'Measure production behavior, resolve friction, and extend what creates value.'],
 ];
 
+const sectionDots = [
+  { id: 'top', label: 'Intro' },
+  { id: 'capabilities', label: 'What we build' },
+  { id: 'products', label: 'AI products' },
+  { id: 'services', label: 'Services' },
+  { id: 'engagement', label: 'Selected engagement' },
+  { id: 'process', label: 'Delivery system' },
+  { id: 'insights', label: 'Insights' },
+  { id: 'start', label: 'Start a project' },
+];
+
 export default function HomePage() {
   const featuredPosts = blogPosts.slice(0, 3);
 
   return (
     <>
-      <section className="relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -right-36 top-12 h-[30rem] w-[30rem] rounded-full bg-[rgba(138,214,232,.16)] blur-3xl" />
-          <div className="absolute -left-36 top-72 h-96 w-96 rounded-full bg-[rgba(220,61,50,.09)] blur-3xl" />
-        </div>
-        <div className="site-shell grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
-          <div>
-            <p className="kicker">AI development & custom software · Bengaluru</p>
-            <h1 className="display-title text-balance mt-6">
-              We build intelligent software that moves your business forward.
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-              TerraDigitalize Dynamics designs production AI systems, custom platforms, websites,
-              and mobile products for teams ready to replace manual work with dependable technology.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-primary-brand">
-                Start a project <span aria-hidden>↗</span>
-              </Link>
-              <Link href="/case-studies" className="btn-secondary-brand">
-                See how we work
-              </Link>
-            </div>
-            <p className="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.13em] text-[var(--muted)]">
-              Discovery call · Written scope · Weekly demos · Full handover
-            </p>
-          </div>
-          <SystemCanvas />
-        </div>
-      </section>
+      <SectionDots sections={sectionDots} />
+      <HeroSection />
+      <WordSwap items={capabilities} />
 
-      <section className="border-y border-[var(--line)] bg-white">
-        <div className="site-shell grid grid-cols-2 divide-x divide-y divide-[var(--line)] sm:grid-cols-4 sm:divide-y-0">
-          {[
-            ['40+', 'clients served'],
-            ['100+', 'websites shipped'],
-            ['4', 'AI products in production'],
-            ['Bengaluru', 'engineering studio'],
-          ].map(([value, label]) => (
-            <div key={label} className="px-4 py-7 sm:px-6">
-              <p className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink)]">{value}</p>
-              <p className="mt-1 text-xs text-[var(--muted)]">{label}</p>
-            </div>
-          ))}
-        </div>
-        <p className="site-shell pb-3 text-right font-mono text-[0.58rem] uppercase tracking-wider text-[var(--muted)]">
-          Company-reported delivery figures
-        </p>
-      </section>
-
-      <section className="section-pad">
+      {/* Slides up over the pinned dark section, like the reference's stacked panels. */}
+      <section
+        id="products"
+        className="section-pad relative z-10 rounded-t-[2.5rem] bg-[var(--background)] shadow-[0_-30px_80px_rgba(0,0,0,.25)] motion-safe:-mt-[100svh]"
+      >
         <div className="site-shell">
           <Reveal className="max-w-3xl">
             <p className="kicker">Our AI products</p>
-            <h2 className="section-title text-balance mt-5">
-              Four focused systems. Built in-house. Running in production.
-            </h2>
+            <MaskText
+              as="h2"
+              inView
+              className="section-title text-balance mt-5"
+              text="Four focused systems. Built in-house. Running in production."
+            />
             <p className="mt-5 max-w-2xl leading-7 text-[var(--muted)]">
               Our product work keeps our delivery practice honest: real users, real data, real deployment constraints.
               Public access remains limited while each product is in stealth go-to-market.
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <RevealGroup className="mt-12 grid gap-4 md:grid-cols-2">
             {products.map((product, index) => (
-              <Reveal key={product.slug} delay={index * 0.06}>
+              <RevealItem key={product.slug}>
                 <Link
                   href={`/products/${product.slug}`}
-                  className="group block min-h-[19rem] overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-6 transition hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_26px_70px_rgba(17,18,20,.1)] sm:p-8"
+                  className="card-lift group block min-h-[19rem] overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-6 sm:p-8"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-[var(--signal-dark)]">
@@ -127,7 +105,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="mt-12 flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--graphite)] font-mono text-sm text-[var(--ice)]">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--graphite)] font-mono text-sm text-[var(--ice)] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:rotate-[-8deg] group-hover:scale-110">
                       0{index + 1}
                     </span>
                     <div>
@@ -136,64 +114,87 @@ export default function HomePage() {
                     </div>
                   </div>
                   <p className="mt-6 line-clamp-3 text-sm leading-7 text-[var(--muted)]">{product.description}</p>
-                  <p className="mt-6 text-sm font-bold text-[var(--ink)]">
-                    Explore product <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  <p className="mt-6 flex items-center gap-3 text-sm font-bold text-[var(--ink)]">
+                    Explore product
+                    <span className="icon-chip !h-9 !w-9">
+                      <ArrowChip direction="right" size={15} />
+                    </span>
                   </p>
                 </Link>
-              </Reveal>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
-      <section className="section-pad bg-[var(--graphite)] text-white">
+      <section id="services" className="section-pad bg-[var(--graphite)] text-white">
         <div className="site-shell">
           <Reveal className="grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
             <div>
               <p className="kicker !text-[var(--ice)] before:!bg-[var(--ice)]">Services</p>
-              <h2 className="section-title mt-5 !text-white">One engineering partner from idea to operation.</h2>
+              <MaskText
+                as="h2"
+                inView
+                className="section-title mt-5 !text-white"
+                text="One engineering partner from idea to operation."
+              />
             </div>
             <p className="max-w-2xl self-end text-lg leading-8 text-[var(--graphite-muted)] lg:justify-self-end">
               Strategy, product design, engineering, deployment, and growth—connected by one accountable team.
             </p>
           </Reveal>
 
-          <div className="mt-14 border-t border-white/10">
+          <RevealGroup className="mt-14 border-t border-white/10" stagger={0.09}>
             {capabilities.map((item) => (
-              <Link
-                key={item.n}
-                href={item.href}
-                className="group grid gap-4 border-b border-white/10 py-8 transition hover:bg-white/[0.025] sm:grid-cols-[4rem_1fr_1.2fr] sm:px-3"
-              >
-                <span className="font-mono text-xs text-[var(--ice)]">{item.n}</span>
-                <h3 className="text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
-                <div>
-                  <p className="leading-7 text-[var(--graphite-muted)]">{item.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-wider text-white/70">
-                        {tag}
-                      </span>
-                    ))}
+              <RevealItem key={item.n}>
+                <Link
+                  href={item.href}
+                  className="group relative grid gap-4 border-b border-white/10 py-8 sm:grid-cols-[4rem_1fr_1.2fr_auto] sm:px-3"
+                >
+                  {/* Hover fill rising from the bottom edge */}
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 origin-bottom scale-y-0 bg-white/[0.035] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-y-100"
+                  />
+                  <span className="relative font-mono text-xs text-[var(--ice)]">{item.n}</span>
+                  <h3 className="relative text-xl font-semibold text-white transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-2 sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <div className="relative">
+                    <p className="leading-7 text-[var(--graphite-muted)]">{item.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-wider text-white/70">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </Link>
+                  <span className="icon-chip icon-chip-dark relative hidden self-center transition-colors duration-300 group-hover:!border-[var(--signal)] group-hover:!bg-[var(--signal)] group-hover:!text-white sm:inline-grid">
+                    <ArrowChip direction="up-right" size={15} />
+                  </span>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
-          <Link href="/services" className="btn-primary-brand mt-10">Explore all services</Link>
+          </RevealGroup>
+          <Link href="/services" className="btn-primary-brand mt-10">
+            <ButtonContent icon="right">Explore all services</ButtonContent>
+          </Link>
         </div>
       </section>
 
-      <section className="section-pad">
+      <section id="engagement" className="section-pad">
         <div className="site-shell grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
           <Reveal>
             <p className="kicker">Selected engagement</p>
-            <h2 className="section-title mt-5">From fragmented operations to one dependable platform.</h2>
+            <MaskText as="h2" inView className="section-title mt-5" text="From fragmented operations to one dependable platform." />
             <p className="mt-5 leading-7 text-[var(--muted)]">
               An anonymized education engagement showing the structure of our work. Client-identifying screenshots
               and verified outcome metrics will be added with approval.
             </p>
-            <Link href="/case-studies" className="btn-secondary-brand mt-7">View case studies</Link>
+            <Link href="/case-studies" className="btn-secondary-brand mt-7">
+              <ButtonContent icon="right">View case studies</ButtonContent>
+            </Link>
           </Reveal>
           <Reveal delay={0.08} className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
             <div className="grid min-h-[25rem] sm:grid-cols-[.9fr_1.1fr]">
@@ -204,79 +205,83 @@ export default function HomePage() {
                   Attendance, fees, reporting, and family communication consolidated into one role-based system.
                 </p>
               </div>
-              <div className="p-7 sm:p-8">
+              <RevealGroup className="p-7 sm:p-8" stagger={0.12} delay={0.2}>
                 {[
                   ['Problem', 'Critical workflows lived across paper, spreadsheets, and disconnected tools.'],
                   ['Build', 'A responsive portal, workflow engine, reporting layer, and role-based administration.'],
                   ['Outcome', 'A single operating surface with fewer handoffs and clearer day-to-day visibility.'],
                 ].map(([title, copy]) => (
-                  <div key={title} className="border-b border-[var(--line)] py-5 first:pt-0 last:border-0">
+                  <RevealItem key={title} className="border-b border-[var(--line)] py-5 first:pt-0 last:border-0">
                     <p className="font-mono text-[0.62rem] uppercase tracking-[0.15em] text-[var(--signal-dark)]">{title}</p>
                     <p className="mt-2 text-sm leading-6 text-[var(--ink-soft)]">{copy}</p>
-                  </div>
+                  </RevealItem>
                 ))}
-              </div>
+              </RevealGroup>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section-pad border-y border-[var(--line)] bg-white">
-        <div className="site-shell">
-          <Reveal className="max-w-2xl">
-            <p className="kicker">Delivery system</p>
-            <h2 className="section-title mt-5">Visible progress. Fewer surprises.</h2>
-          </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] md:grid-cols-5">
-            {process.map(([number, title, copy]) => (
-              <div key={number} className="bg-[var(--background)] p-6">
-                <span className="font-mono text-xs text-[var(--signal-dark)]">{number}</span>
-                <h3 className="mt-8 text-lg font-semibold text-[var(--ink)]">{title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{copy}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProcessSteps steps={process} />
 
-      <section className="section-pad">
+      <section id="insights" className="section-pad">
         <div className="site-shell">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="kicker">Insights</p>
-              <h2 className="section-title mt-5">Practical thinking for teams building with AI.</h2>
+              <MaskText as="h2" inView className="section-title mt-5" text="Practical thinking for teams building with AI." />
             </div>
-            <Link href="/blog" className="text-sm font-bold text-[var(--signal-dark)]">All insights →</Link>
+            <Link href="/blog" className="text-link !text-[var(--signal-dark)]">
+              All insights
+              <ArrowChip direction="right" size={14} />
+            </Link>
           </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <RevealGroup className="mt-10 grid gap-4 md:grid-cols-3">
             {featuredPosts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="light-card group rounded-2xl p-6 transition hover:-translate-y-1">
-                <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--signal-dark)]">{post.category}</p>
-                <h3 className="mt-5 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">{post.title}</h3>
-                <p className="mt-4 line-clamp-3 text-sm leading-6 text-[var(--muted)]">{post.excerpt}</p>
-                <p className="mt-8 text-sm font-bold text-[var(--ink)]">Read article →</p>
-              </Link>
+              <RevealItem key={post.slug} className="h-full">
+                <Link href={`/blog/${post.slug}`} className="light-card card-lift group flex h-full flex-col rounded-2xl p-6">
+                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--signal-dark)]">{post.category}</p>
+                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">{post.title}</h3>
+                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-[var(--muted)]">{post.excerpt}</p>
+                  <p className="mt-auto flex items-center gap-3 pt-8 text-sm font-bold text-[var(--ink)]">
+                    Read article
+                    <span className="icon-chip !h-9 !w-9">
+                      <ArrowChip direction="right" size={15} />
+                    </span>
+                  </p>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
-      <section className="pb-20 sm:pb-28">
-        <div className="site-shell tech-surface overflow-hidden rounded-[1.75rem] px-6 py-14 text-center sm:px-10 sm:py-20">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.17em] text-[var(--ice)]">Build with TerraDigitalize Dynamics</p>
-          <h2 className="mx-auto mt-6 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">
-            Turn the workflow slowing you down into software that compounds.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl leading-7 text-[var(--graphite-muted)]">
+      <section id="start" className="pb-20 sm:pb-28">
+        <Reveal className="site-shell tech-surface relative overflow-hidden rounded-[1.75rem] px-6 py-14 text-center sm:px-10 sm:py-20">
+          <svg aria-hidden viewBox="0 0 600 600" className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 opacity-60">
+            <circle cx="300" cy="300" r="290" fill="none" stroke="rgba(255,255,255,.06)" />
+            <circle cx="300" cy="300" r="220" fill="none" stroke="rgba(138,214,232,.16)" strokeDasharray="2 8" className="ill-spin" />
+            <circle cx="300" cy="300" r="150" fill="none" stroke="rgba(220,61,50,.22)" strokeDasharray="1 6" className="ill-spin-rev" />
+          </svg>
+          <p className="relative font-mono text-[0.68rem] uppercase tracking-[0.17em] text-[var(--ice)]">Build with TerraDigitalize Dynamics</p>
+          <MaskText
+            as="h2"
+            inView
+            className="relative mx-auto mt-6 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.05em] text-white sm:text-5xl"
+            text="Turn the workflow slowing you down into software that compounds."
+          />
+          <p className="relative mx-auto mt-5 max-w-xl leading-7 text-[var(--graphite-muted)]">
             Tell us what is broken, manual, or ready to scale. We will reply with a clear next step.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="btn-primary-brand">Start a project</Link>
-            <Link href="/book-a-demo" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white hover:bg-white/5">
-              Book a product demo
+          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/contact" className="btn-primary-brand">
+              <ButtonContent icon="up-right">Start a project</ButtonContent>
+            </Link>
+            <Link href="/book-a-demo" className="btn-secondary-brand btn-on-dark">
+              <ButtonContent>Book a product demo</ButtonContent>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );
